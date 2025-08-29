@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Fitlinq</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='Fitlinq-Logo.png') }}" type="image/x-icon">
+</head>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: black;
+      text-shadow: none;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+
+    .content-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      max-width: 80vw;
+      max-height: 90vh;
+      margin: auto;
+      padding: 2rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      color: #000;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+
+    .content-box::-webkit-scrollbar {
+      width: 8px;
+    }
+    .content-box::-webkit-scrollbar-thumb {
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      color: inherit;
+    }
+
+    h1, h3 {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #ddd;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-weight: normal; /* no bold */
+      display: block;
+      margin-bottom: 0.3rem;
+      text-align: left;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="file"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 1rem;
+      box-sizing: border-box;
+      color: black;
+    }
+
+    input[readonly],
+    textarea[readonly] {
+      background-color: #e9ecef;
+      color: #6c757d;
+      cursor: not-allowed;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .link-block {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .link-block input {
+      flex: 1 1 45%;
+    }
+
+    .link-block button {
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .submit-button {
+      margin-top: 1rem;
+      background: linear-gradient(135deg, #27ae60, #1e8449);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .submit-button:hover {
+      opacity: 0.9;
+    }
+
+    .add-link {
+      margin-top: 1rem;
+      background: white;
+      color: black;
+      border: 1px solid black;
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .add-link:disabled {
+      background-color: #ccc;
+      color: #666;
+      cursor: not-allowed;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid black;
+      border-radius: 5px;
+      background: white;
+      color: black;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .back-link:hover {
+      background: #f5f5f5;
+    }
+
+    .photo-library {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .photo-item {
+      position: relative;
+      display: inline-block;
+    }
+
+    .photo-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .photo-item .delete-btn {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      font-size: 18px;
+      line-height: 20px;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 0 3px rgba(0,0,0,0.4);
+    }
+
+    .background-preview {
+      max-width: 300px;
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      margin-top: 0.3rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .link-limit-message {
+      margin-top: 0.5rem;
+      color: #dc3545;
+      font-weight: normal;
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="{% if user_background_choice %}has-bg{% endif %}"
+      {% if user_background_choice %}style="background-image: url('{{ user_background_choice }}');"{% endif %}>
+
+  <div class="content-box">
+    <form method="POST" enctype="multipart/form-data">
+      <h1>Edit Your Profile</h1>
+
+      {% if user.profile_image_url %}
+        <img src="{{ user.profile_image_url }}" alt="Profile Image" class="profile-image" />
+      {% else %}
+        <div class="profile-image" title="No Image"></div>
+      {% endif %}
+
+      <div class="form-group">
+        <label for="profile_image">Change Profile Photo</label>
+        <input type="file" name="profile_image" id="profile_image" accept="image/*" />
+      </div>
+
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" name="name" id="name" value="{{ user.name }}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" value="{{ user.email }}" readonly />
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Bio (max 50 words)</label>
+        <textarea
+          id="bio"
+          name="bio"
+          rows="3"
+          maxlength="400"
+          placeholder="Tell people about yourself...">{{ user.bio or '' }}</textarea>
+        <small class="form-text text-muted">Keep it short and sweet (up to ~50 words).</small>
+      </div>
+
+      <div class="form-group">
+        <label for="background_image_url">Choose a Background Theme</label>
+        {% set themes = [
+          ['Sunset Gym Vibes', 'https://images.stockcake.com/public/e/c/c/eccb4a5a-b244-44fe-a370-1b4258aecdd2_large/sunset-gym-scene-stockcake.jpg'],
+          ['Weight Room', 'https://fifthgym.co.uk/wp-content/uploads/2024/05/DSC03156-Enhanced-NR.jpg'],
+          ['Runner’s Morning', 'https://media.istockphoto.com/id/1334658317/photo/adult-male-runner-in-park-at-autumn-sunrise.jpg?s=612x612&w=0&k=20&c=wJqpauyinKdypn5kj7uepHq5osjrVVx6b4V8HSWFrW4='],
+          ['Yoga Serenity', 'https://images.squarespace-cdn.com/content/v1/5d9ce5cedcd2f76155506ff4/1571846524077-X2VZ6HZJ6RC6H8LV8ST3/woman-doing-yoga-at-sunset.jpg?format=1500w'],
+          ['Cycling Energy', 'https://images.immediate.co.uk/production/volatile/sites/30/2023/12/Two-cyclists-4e8c219.jpg?quality=90&fit=700,466']
+        ] %}
+
+        <select name="background_image_url" id="background_image_url" onchange="onBackgroundChange()">
+          <option value="">None</option>
+          {% for name, url in themes %}
+            <option value="{{ url }}" {% if user_background_choice == url %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+          <option value="custom" {% if user_background_choice and (user_background_choice not in themes | map(attribute=1) | list) %}selected{% endif %}>Custom URL</option>
+        </select>
+
+        <input
+          type="url"
+          id="custom-bg-url"
+          name="custom_bg_url"
+          placeholder="Enter your custom background image URL"
+          style="margin-top: 0.5rem; display: none;"
+          value="{% if user_background_choice and (user_background_choice not in themes | map(attribute=1) | list) %}{{ user_background_choice }}{% endif %}"
+          oninput="onCustomUrlChange()"
+        />
+
+        <img id="bg-preview" class="background-preview" src="" alt="Background Preview" />
+      </div>
+
+      <h3>Social Media Links</h3>
+      <div id="links-container">
+        {% for link in social_links %}
+          <div class="link-block">
+            <input type="text" name="platform_name" value="{{ link.platform_name or '' }}" placeholder="Platform (e.g. Instagram)" />
+            <input type="url" name="url" value="{{ link.url or '' }}" placeholder="https://..." />
+            <button type="button" onclick="this.parentElement.remove(); checkLinkLimit()">Remove</button>
+          </div>
+        {% endfor %}
+      </div>
+
+      <button type="button" class="add-link" id="add-link-btn" onclick="addLink()">+ Add Another Link</button>
+      <div class="link-limit-message" id="limit-warning">You can only add up to 8 links.</div>
+
+      <div class="form-group">
+        <label for="photo_library">Add Photos to Library</label>
+        <input type="file" name="photo_library" id="photo_library" accept="image/*" multiple />
+      </div>
+
+      {% if library_images %}
+        <div class="form-group">
+          <label>Current Photo Library</label>
+          <div class="photo-library">
+            {% for image in library_images %}
+              <div class="photo-item">
+                <img src="{{ image.image_url }}" alt="Library Image" />
+                <button
+                  type="button"
+                  class="delete-btn"
+                  data-photo-id="{{ image.id }}"
+                  onclick="submitDelete(this)">×</button>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <button type="submit" class="submit-button">Save Changes</button>
+
+      <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+    </form>
+  </div>
+
+  <form id="delete-form" method="POST" style="display: none;"></form>
+
+  <script>
+    const select = document.getElementById('background_image_url');
+    const customInput = document.getElementById('custom-bg-url');
+    const preview = document.getElementById('bg-preview');
+    const container = document.getElementById('links-container');
+    const addBtn = document.getElementById('add-link-btn');
+    const limitWarning = document.getElementById('limit-warning');
+    const MAX_LINKS = 8;
+
+    function onBackgroundChange() {
+      const selected = select.value;
+      if (selected === 'custom') {
+        customInput.style.display = 'block';
+        preview.src = customInput.value || '';
+        preview.style.display = customInput.value ? 'inline-block' : 'none';
+      } else if (selected) {
+        customInput.style.display = 'none';
+        preview.src = selected;
+        preview.style.display = 'inline-block';
+      } else {
+        customInput.style.display = 'none';
+        preview.src = '';
+        preview.style.display = 'none';
+      }
+    }
+
+    function onCustomUrlChange() {
+      preview.src = customInput.value;
+      preview.style.display = customInput.value ? 'inline-block' : 'none';
+    }
+
+    function addLink() {
+      if (container.children.length >= MAX_LINKS) {
+        limitWarning.style.display = 'block';
+        addBtn.disabled = true;
+        return;
+      }
+
+      const newBlock = document.createElement('div');
+      newBlock.classList.add('link-block');
+      newBlock.innerHTML = `
+        <input type="text" name="platform_name" placeholder="Platform (e.g. Instagram)" />
+        <input type="url" name="url" placeholder="https://..." />
+        <button type="button" onclick="this.parentElement.remove(); checkLinkLimit()">Remove</button>
+      `;
+      container.appendChild(newBlock);
+      checkLinkLimit();
+    }
+
+    function checkLinkLimit() {
+      const current = container.children.length;
+      if (current >= MAX_LINKS) {
+        limitWarning.style.display = 'block';
+        addBtn.disabled = true;
+      } else {
+        limitWarning.style.display = 'none';
+        addBtn.disabled = false;
+      }
+    }
+
+    function submitDelete(button) {
+      const photoId = button.getAttribute('data-photo-id');
+      const form = document.getElementById('delete-form');
+      form.action = `/delete-photo/${photoId}`;
+      form.submit();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      onBackgroundChange();
+      checkLinkLimit();
+    });
+  </script>
+</body>
+</html>

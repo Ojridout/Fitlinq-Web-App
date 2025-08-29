@@ -1,0 +1,403 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.hero {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+    padding: 20px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.hero p {
+    font-size: 1rem;
+    margin: 5px 0 20px;
+}
+
+.cta-buttons .btn {
+    background: #00d084;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin: 0 8px;
+    font-weight: bold;
+}
+
+.cta-buttons .btn.secondary {
+    background: transparent;
+    border: 2px solid white;
+}
+
+.pricing {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.pricing h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.plans {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.plan-link {
+    text-decoration: none;
+    color: inherit;
+    flex: 1 1 300px;
+    display: block;
+    max-width: 320px;
+}
+
+.plan {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    height: 80%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.plan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.featured {
+    border: none;
+}
+
+.plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    color: #555;
+}
+
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-container input,
+.login-container select {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 12px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.login-container .btn {
+    width: 100%;
+    background: #00d084;
+    border: none;
+    padding: 12px;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.link-text {
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+.dashboard-container {
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.flash {
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.flash.error {
+    background-color: #ffdada;
+    color: #a70000;
+    border: 1px solid #a70000;
+}
+/* Notification box container bottom right */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    max-width: 300px;
+    z-index: 1000;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Each flash message styling */
+.notification-message {
+    background-color: #00d084;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+/* Error message variant */
+.notification-message.error {
+    background-color: #e74c3c;
+    color: white;
+}
+.notification-message {
+    background-color: #00d084; /* default success green */
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.notification-message.error {
+    background-color: #e74c3c; /* red for errors */
+    color: white;
+}
+
+/* Notification container bottom right */
+#notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.notification-message {
+    background-color: #00d084;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    min-width: 280px;
+}
+
+.notification-message.error {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Signup form styling, matching login/home */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 30px;
+}
+
+.login-container input,
+.login-container select {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 12px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.login-container .btn {
+    width: 100%;
+    background: #00d084;
+    border: none;
+    padding: 12px;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.link-text {
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.hero {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.signup-section {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.signup-container {
+    max-width: 400px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    text-align: center;
+}
+
+.signup-container h2 {
+    margin-bottom: 25px;
+}
+
+.signup-container input,
+.signup-container select {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+    padding: 12px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.signup-container .btn {
+    width: 100%;
+    background: #00d084;
+    border: none;
+    padding: 12px;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.link-text {
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Bottom right notification */
+#notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.notification-message {
+    text-align: center;
+    background-color: #3098e7;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 12px;
+    margin-top: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-weight: bold;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    min-width: 280px;
+}
+
+.notification-message.error {
+    background-color: #3098e7;
+    color: white;
+}
+
+

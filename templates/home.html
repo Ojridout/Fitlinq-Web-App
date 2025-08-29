@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Fitlinq</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='Fitlinq-Logo.png') }}" type="image/x-icon">
+</head>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #27ae60;
+            --primary-dark: #1e8449;
+            --text-dark: #111;
+            --text-light: #555;
+            --bg-light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: white;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            padding: 80px 8% 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .section img {
+            max-width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .section-text {
+            max-width: 500px;
+        }
+
+        .section-text h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .section-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-light);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section {
+                flex-direction: column;
+                text-align: center;
+            }
+            .section img {
+                max-width: 90%;
+            }
+        }
+
+        /* Toast container */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Toast box */
+        .toast {
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.4s ease forwards;
+        }
+
+        /* Toast colors */
+        .toast.success { background-color: #27ae60; }
+        .toast.error   { background-color: #e74c3c; }
+        .toast.warning { background-color: #f39c12; }
+        .toast.info    { background-color: #3498db; }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='Fitlinq-Logo.png') }}" alt="Fitlinq Logo" height="60">
+        Fitlinq
+    </div>
+
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#for-brands">For Brands</a>
+        <a href="{{ url_for('login') }}">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>One Link. Every Platform.</h1>
+    <p>Fitlinq helps fitness influencers showcase all their social accounts in one sleek page — making it effortless for fans and brands to connect with you.</p>
+    <a href="{{ url_for('signup_trial') }}" class="btn">Start Free 14-Day Trial</a>
+</section>
+
+<section class="section" id="features">
+    <img src="{{ url_for('static', filename='Links Image.png') }}" alt="Fitlinq Profile Example">
+    <div class="section-text">
+        <h2>Designed for Fitness Influencers</h2>
+        <p>Unlike generic link-in-bio tools, Fitlinq is tailored for the fitness industry. Choose from clean, bold themes that match your personal brand, upload your photos, and keep all your links organized.</p>
+        <a href="{{ url_for('signup_paid') }}" class="btn">Go Pro - £7.99/month</a>
+    </div>
+</section>
+
+<section class="section" id="for-brands" style="background: var(--bg-light);">
+    <div class="section-text">
+        <h2>Perfect for Brand Deals</h2>
+        <p>Brands can instantly see your TikTok, Instagram, YouTube, and more — all in one place. Stop sending messy link lists. Start landing more sponsorships with a professional hub.</p>
+        <!-- <a href="{{ url_for('signup_trial') }}" class="btn">Get Started</a> -->
+    </div>
+    <img src="{{ url_for('static', filename='Gallery Image.png') }}" alt="Brand View Example">
+</section>
+
+<footer>
+    &copy; {{ current_year }} Fitlinq. All rights reserved.
+</footer>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+    // Toast helper
+    function showToast(message, category) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${category || 'info'}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+</script>
+
+<!-- Safer way to pass Flask flashes to JS without breaking linters -->
+<script id="flashes-data" type="application/json">
+    {{ get_flashed_messages(with_categories=true) | tojson | safe }}
+</script>
+<script>
+    (function () {
+        const el = document.getElementById('flashes-data');
+        if (!el) return;
+        let flashes = [];
+        try {
+            flashes = JSON.parse(el.textContent);
+        } catch (e) {
+            // Invalid JSON – ignore
+        }
+        if (Array.isArray(flashes)) {
+            flashes.forEach(function (item) {
+                // with_categories=True returns [[category, message], ...]
+                if (Array.isArray(item) && item.length >= 2) {
+                    const category = item[0];
+                    const message = item[1];
+                    showToast(message, category);
+                } else if (typeof item === 'string') {
+                    // Fallback if categories weren't provided
+                    showToast(item, 'info');
+                }
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>

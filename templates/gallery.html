@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ user.name }} - Photo Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='Fitlinq-Logo.png') }}" type="image/x-icon">
+</head>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+      color: #000;
+      text-shadow: none;
+      overflow: hidden;
+    }
+
+    body.no-background {
+      color: #000;
+      text-shadow: none;
+    }
+
+    .content-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      max-width: 80vw;
+      max-height: 90vh;
+      margin: auto;
+      padding: 2rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.88);
+      border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      color: #000;
+
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+
+    .content-box::-webkit-scrollbar {
+      width: 8px;
+    }
+    .content-box::-webkit-scrollbar-thumb {
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #000;
+    }
+
+    .photo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .photo-grid img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 2rem;
+      background-color: white;
+      color: black;
+      padding: 0.6rem 1.2rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: normal;
+      border: 1px solid black;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-button:hover {
+      background-color: #f2f2f2;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 95vw;
+      max-height: 95vh;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .modal img:hover {
+      transform: scale(1.02);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 2.5rem;
+      text-decoration: none;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    @media (max-width: 640px) {
+      .content-box {
+        max-width: 90vw;
+        max-height: 85vh;
+        padding: 1.5rem 1rem;
+      }
+
+      .photo-grid img {
+        width: 100px;
+        height: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body
+  {% if user.background_choice %}
+    style="background-image: url('{{ user.background_choice }}');"
+  {% else %}
+    class="no-background"
+  {% endif %}
+>
+
+  <div class="content-box">
+    <h1>{{ user.name }}'s Gallery</h1>
+
+    {% if library_images and library_images|length > 0 %}
+      <div class="photo-grid">
+        {% for image in library_images %}
+          <img src="{{ image.image_url }}" alt="Photo" onclick="openModal(this.src)">
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No photos in this user's gallery yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('view_profile', slug=user.slug) }}" class="back-button">← Back to Profile</a>
+  </div>
+
+  <div id="modal" class="modal" onclick="closeModal()">
+    <a href="#" class="modal-close" onclick="closeModal()">×</a>
+    <img id="modal-img" src="" alt="Full Photo">
+  </div>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

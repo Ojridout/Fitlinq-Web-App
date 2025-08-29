@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{{ user.name }} - LinkMate Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='Fitlinq-Logo.png') }}" type="image/x-icon">
+</head>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+      color: black;
+      overflow: hidden;
+    }
+
+    body.no-background {
+      color: black;
+    }
+
+    .content-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      max-width: 80vw;
+      max-height: 90vh;
+      margin: auto;
+      padding: 2rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      color: black;
+
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+    }
+
+    .content-box::-webkit-scrollbar {
+      width: 8px;
+    }
+    .content-box::-webkit-scrollbar-thumb {
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 4px;
+    }
+
+    .profile-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: #ddd;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 1rem auto;
+    }
+
+    .user-name {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .user-email {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .user-email input {
+      border: none;
+      background: none;
+      font-size: 1rem;
+      color: black;
+      pointer-events: none;
+      max-width: 250px;
+      text-align: center;
+    }
+
+    .copy-btn {
+      background-color: white;
+      border: 1px solid black;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      color: black;
+    }
+
+    .copy-btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    .user-bio {
+      font-size: 1rem;
+      margin: 1rem auto 1.5rem auto;
+      max-width: 90%;
+      color: black;
+      white-space: pre-wrap;
+    }
+
+    .social-links {
+      margin-top: 1rem;
+    }
+
+    .link-block {
+      background: rgba(191, 184, 184, 0.572);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: black;
+    }
+
+    .link-block img {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+    }
+
+    .link-block a {
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      word-break: break-word;
+    }
+
+    .link-block a:hover {
+      text-decoration: underline;
+    }
+
+    .buttons {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .view-gallery-button {
+      background-color: white;
+      color: black;
+      border: 1px solid black;
+      padding: 0.5rem 1.2rem;
+      border-radius: 5px;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.2s ease;
+    }
+
+    .view-gallery-button:hover {
+      background-color: #f5f5f5;
+    }
+
+    /* Responsive tweaks for mobile */
+    @media (max-width: 640px) {
+      .content-box {
+        max-width: 90vw;
+        max-height: 85vh;
+        padding: 1.5rem 1rem;
+      }
+      .user-name {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body
+  {% if user.background_choice %}
+    style="background-image: url('{{ user.background_choice }}');"
+  {% else %}
+    class="no-background"
+  {% endif %}
+>
+
+  <div class="content-box">
+    {% if user.profile_image_url %}
+      <img src="{{ user.profile_image_url }}" alt="Profile Image" class="profile-image" />
+    {% else %}
+      <div class="profile-image" title="No Profile Image"></div>
+    {% endif %}
+
+    <div class="user-name">{{ user.name }}</div>
+
+    <div class="user-email">
+      <input type="text" id="user-email" value="{{ user.email }}" readonly />
+      <button class="copy-btn" onclick="copyEmail()">Copy</button>
+    </div>
+
+    {% if user.bio %}
+      <div class="user-bio">{{ user.bio }}</div>
+    {% endif %}
+
+    {% if social_links and social_links|length > 0 %}
+      <div class="social-links">
+        {% for link in social_links %}
+          <div class="link-block">
+            <img src="https://www.google.com/s2/favicons?sz=64&domain_url={{ link.url }}" alt="Site Icon" />
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">
+              {{ link.username or link.platform_name or link.url }}
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>This user has not added any social media links yet.</p>
+    {% endif %}
+
+    <div class="buttons">
+      {% if library_images and library_images|length > 0 %}
+        <a href="{{ url_for('user_gallery', slug=user.slug) }}" class="view-gallery-button">📸 View Gallery</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    function copyEmail() {
+      const emailInput = document.getElementById("user-email");
+      navigator.clipboard.writeText(emailInput.value)
+        .then(() => {
+          const btn = document.querySelector('.copy-btn');
+          btn.innerText = 'Copied!';
+          setTimeout(() => btn.innerText = 'Copy', 1500);
+        })
+        .catch(() => alert("Failed to copy email"));
+    }
+  </script>
+</body>
+</html>

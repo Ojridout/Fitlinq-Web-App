@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard - Fitlinq</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='Fitlinq-Logo.png') }}" type="image/x-icon">
+</head>
+    <style>
+        :root {
+            --primary: #27ae60;
+            --primary-dark: #1e8449;
+            --danger: #e74c3c;
+            --text-dark: #111;
+            --text-light: #555;
+            --bg-light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header (same as homepage) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Main content */
+        main {
+            max-width: 900px;
+            margin: 2.5rem auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        a {
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+        }
+
+        /* Toast container */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.4s ease forwards;
+        }
+
+        .toast.success { background-color: #27ae60; }
+        .toast.error   { background-color: #e74c3c; }
+        .toast.warning { background-color: #f39c12; }
+        .toast.info    { background-color: #3498db; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="{{ url_for('static', filename='Fitlinq-Logo.png') }}" alt="Fitlinq Logo" height="60">
+        Fitlinq
+    </div>
+    <nav>
+        <a href="{{ url_for('home') }}">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Welcome back, {{ user.name }}!</h2>
+
+    <div class="section">
+        <p>You're in control of your online fitness brand. Here in your dashboard, you can update your profile, add new content, and track your engagement — all in one place.</p>
+        <p><strong>Your public profile link:</strong><br>
+            <a href="{{ url_for('view_profile', slug=user.slug, _external=True) }}" target="_blank">
+                {{ url_for('view_profile', slug=user.slug, _external=True) }}
+            </a>
+        </p>
+    </div>
+
+    <div class="section">
+        <p>💡 <em>Pro Tip:</em> Keep your profile fresh with updated links, images, and personal touches. The more active your page, the more likely followers are to engage!</p>
+        <a href="{{ url_for('edit_profile', slug=user.slug) }}" class="btn">Edit Your Profile</a>
+    </div>
+
+    <div class="section">
+        {% if user.plan != 'Standard' %}
+            <form action="{{ url_for('upgrade_plan') }}" method="GET">
+                <button type="submit" class="btn">Upgrade to £7.99/month</button>
+            </form>
+        {% else %}
+            <p><strong>Current Plan:</strong> Standard (£7.99/month)</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <form action="{{ url_for('deactivate_account') }}" method="POST"
+              onsubmit="return confirm('Are you sure you want to deactivate your account? This will cancel your subscription and permanently delete your data.');">
+            <button type="submit" class="btn btn-danger">Deactivate Account</button>
+        </form>
+    </div>
+</main>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Flash messages -->
+<script type="application/json" id="flash-data">
+    {{ get_flashed_messages(with_categories=true) | tojson }}
+</script>
+
+<script>
+    function showToast(message, category) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${category}`;
+        toast.innerText = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = "0";
+            toast.style.transform = "translateY(20px)";
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const flashData = JSON.parse(document.getElementById('flash-data').textContent);
+        flashData.forEach(([category, message]) => {
+            showToast(message, category);
+        });
+    });
+</script>
+
+</body>
+</html>
