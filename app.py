@@ -27,7 +27,7 @@ app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
 app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USERNAME'] = 'fitlinqofficial@gmail.com'
-app.config['MAIL_PASSWORD'] = 'cjmhklwaxstrfghw'
+app.config['MAIL_PASSWORD'] = '***********'
 app.config['MAIL_DEFAULT_SENDER'] = 'your_email@gmail.com'
 mail = Mail(app)
 
@@ -41,7 +41,7 @@ serializer = URLSafeTimedSerializer(app.secret_key)
 GOOGLE_CLIENT_SECRETS_FILE = "client_secret.json"
 os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"  # Remove in production!
 
-stripe.api_key = 'sk_test_51Ruu8uJM8paQ6WdPLR4BygL5YvwPiYeZy5G09laPW1fpOakJQ07pBUcrsCUq4NQvo6Aw21XwwTaS5xsGh1QJuqgR00ZggKaajq'
+stripe.api_key = '****************'
 
 # --- Models ---
 class User(db.Model):
@@ -377,7 +377,7 @@ def upgrade_plan():
             payment_method_types=['card'],
             mode='subscription',
             line_items=[{
-                'price': 'price_1RuutBJM8paQ6WdP96IdM62s',  # Replace with your actual price ID
+                'price': '**********',  # Replace with your actual price ID
                 'quantity': 1,
             }],
             customer_email=user.email,
